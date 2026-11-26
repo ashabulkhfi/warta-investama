@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WARTA_VERSION', '1.3.0' );
+define( 'WARTA_VERSION', '1.4.0' );
 define( 'WARTA_DIR', get_template_directory() );
 define( 'WARTA_URI', get_template_directory_uri() );
 
