@@ -13,7 +13,7 @@
 		<h3 class="widget-title"><?php esc_html_e( 'Berita Terpopuler', 'warta-investama' ); ?></h3>
 		<?php
 		if ( function_exists( 'warta_get_popular_posts' ) ) :
-			$popular = warta_get_popular_posts( 5 );
+			$popular = warta_get_popular_posts( 4 );
 			if ( $popular->have_posts() ) :
 				$num = 0;
 				while ( $popular->have_posts() ) :
@@ -39,7 +39,7 @@
 		<?php
 		$latest = new WP_Query(
 			array(
-				'posts_per_page' => 5,
+				'posts_per_page' => 3,
 				'post_status'    => 'publish',
 			)
 		);
@@ -106,7 +106,7 @@
 		<?php
 		$recommended = new WP_Query(
 			array(
-				'posts_per_page' => 3,
+				'posts_per_page' => 2,
 				'orderby'        => 'rand',
 				'post_status'    => 'publish',
 			)
