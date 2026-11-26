@@ -17,8 +17,9 @@ get_header();
 		<?php
 		$hero_query = new WP_Query(
 			array(
-				'posts_per_page' => 4,
-				'post_status'    => 'publish',
+				'posts_per_page'      => 4,
+				'post_status'         => 'publish',
+				'ignore_sticky_posts' => 1,
 			)
 		);
 
@@ -145,10 +146,11 @@ get_header();
 				$paged      = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
 				$feed_query = new WP_Query(
 					array(
-						'posts_per_page' => 4,
-						'post_status'    => 'publish',
-						'post__not_in'   => $hero_ids,
-						'paged'          => $paged,
+						'posts_per_page'      => 4,
+						'post_status'         => 'publish',
+						'post__not_in'        => $hero_ids,
+						'paged'               => $paged,
+						'ignore_sticky_posts' => 1,
 					)
 				);
 
