@@ -14,8 +14,9 @@
 	<script>
 		(function () {
 			try {
+				var param = new URLSearchParams(window.location.search).get('mode');
 				var saved = localStorage.getItem('warta_theme');
-				var theme = (saved === 'dark') ? 'dark' : 'light';
+				var theme = (param === 'dark' || param === 'light') ? param : ((saved === 'dark') ? 'dark' : 'light');
 				document.documentElement.setAttribute('data-theme', theme);
 			} catch (e) {
 				document.documentElement.setAttribute('data-theme', 'light');
